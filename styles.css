@@ -1,0 +1,310 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', 'Arial', sans-serif;
+  background: radial-gradient(circle at top, #f8d169, #f2a10f 45%, #8f2db5 100%);
+  color: #2f1f3f;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+header {
+  background: rgba(120, 0, 130, 0.82);
+  color: #ffe86d;
+  text-align: center;
+  padding: 55px 20px;
+  backdrop-filter: blur(3px);
+  border-bottom: 3px solid rgba(255, 215, 0, 0.8);
+}
+
+header h1 {
+  font-size: 3em;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.2em;
+}
+
+section {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.20);
+}
+
+h2 {
+  color: #4a2060;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2.1em;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+#servicos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
+
+.servico {
+  background-color: #FFD700;
+  color: #800080;
+  padding: 20px;
+  margin: 10px;
+  border-radius: 10px;
+  width: 30%;
+  min-width: 250px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.servico h3 {
+  margin-bottom: 10px;
+}
+
+#galeria {
+  text-align: center;
+}
+
+.galeria {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#antes-depois {
+  margin-top: 30px;
+}
+
+.before-after-static {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.photo-block {
+  background-color: #000; /* fundo preto no bloco */
+  border: 2px solid #ffd700;
+  border-radius: 12px;
+  padding: 12px;
+  width: calc(50% - 10px);
+  min-width: 320px;
+  text-align: center;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+.photo-block h3 {
+  color: #4a2060;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 8px 14px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-bottom: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.photo-block img {
+  width: 100%;
+  height: auto;              /* mantém proporção natural */
+  max-height: 500px;         /* limite para não ficar exagerado */
+  object-fit: contain;       /* mostra a imagem inteira sem cortar */
+  border-radius: 10px;
+  border: 2px solid #ffd700;
+  background-color: #000;    /* fundo preto na própria imagem */
+}
+
+#antes-depois p {
+  text-align: center;
+  color: #800080;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 1024px) {
+  .before-after-static {
+    max-width: 900px;
+  }
+
+  .photo-block {
+    width: calc(100% - 20px);
+    max-width: 600px;
+  }
+
+  .photo-block img {
+    max-height: 400px; /* ajusta para telas médias */
+  }
+}
+
+@media (max-width: 768px) {
+  .before-after-static {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .photo-block {
+    width: 100%;
+    margin: 0 auto;
+    max-width: 100%;
+  }
+
+  .photo-block img {
+    max-height: 300px; /* ajusta para celular */
+  }
+}
+
+[data-anima] {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+[data-anima].in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.galeria img {
+  width: 200px;
+  height: 200px;
+  margin: 10px;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#agendamento {
+  text-align: center;
+}
+
+input, button {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 10px auto;
+  padding: 14px;
+  border-radius: 30px;
+  border: 1px solid rgba(128, 0, 128, 0.35);
+  font-size: 1em;
+  box-shadow: inset 0 0 15px rgba(255,255,255,0.4), 0 8px 16px rgba(0,0,0,0.1);
+}
+
+input:focus,
+button:focus {
+  outline: 2px solid #ffd700;
+  outline-offset: 2px;
+}
+
+button {
+  background: linear-gradient(135deg, #ffd700, #ffb300);
+  color: #4c0f47;
+  font-weight: bold;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.whatsapp {
+  background: linear-gradient(135deg, #28d26f, #11a061);
+  color: white;
+}
+
+.whatsapp:hover {
+  background: linear-gradient(135deg, #16a15a, #0e7e48);
+}
+
+footer {
+  background-color: #800080;
+  color: #FFD700;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+  body {
+    font-size: 15px;
+  }
+
+  .servico {
+    width: 45%;
+  }
+
+  section {
+    margin: 30px 15px;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+
+  header h1 {
+    font-size: 2em;
+  }
+
+  .servico {
+    width: 100%;
+  }
+
+  .galeria img {
+    width: 140px;
+    height: 140px;
+  }
+
+  section {
+    margin: 20px 10px;
+    padding: 14px;
+  }
+
+  #antes-depois p {
+    font-size: 0.95em;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 13px;
+  }
+
+  header h1 {
+    font-size: 1.8em;
+  }
+
+  .galeria img {
+    width: 110px;
+    height: 110px;
+  }
+
+  input, button {
+    max-width: 90%;
+    font-size: 0.95em;
+  }
+}

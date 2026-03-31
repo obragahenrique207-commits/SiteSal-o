@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espaço Girassol - Salão de Cabeleireiro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>Espaço Girassol</h1>
+  <p>Salão de Cabeleireiro - Beleza e Estilo</p>
+</header>
+
+<section id="sobre" data-anima>
+  <h2>Sobre Nós</h2>
+  <p>Bem-vindo ao Espaço Girassol, onde transformamos seu visual com criatividade e elegância. Nossos profissionais estão prontos para oferecer os melhores serviços de cabeleireiro.</p>
+</section>
+
+<section id="servicos" data-anima>
+  <h2>Nossos Serviços</h2>
+  <div class="servico">
+    <h3>Corte de Cabelo</h3>
+    <p>Cortes modernos e personalizados para todos os estilos.</p>
+  </div>
+  <div class="servico">
+    <h3>Coloração</h3>
+    <p>Tintas de alta qualidade para um visual vibrante.</p>
+  </div>
+  <div class="servico">
+    <h3>Tratamentos</h3>
+    <p>Hidratação e cuidados especiais para seus cabelos.</p>
+  </div>
+</section>
+
+<section id="galeria" data-anima>
+  <h2>Galeria</h2>
+  <div class="galeria">
+    <img src="/assets/imagem1.png" alt="Corte 1">
+    <img src="/assets/imagem2.png" alt="Corte 2">
+    <img src="/assets/imagem3.png" alt="Corte 3">
+  </div>
+</section>
+
+<section id="antes-depois" data-anima>
+  <h2>Antes e Depois</h2>
+  <p>Confira a transformação do cabelo crespo para liso.</p>
+  <div class="before-after-static">
+    <div class="photo-block">
+      <h3>Antes</h3>
+      <img src="/assets/antes.png" alt="Cabelo Crespo (Antes)">
+    </div>
+    <div class="photo-block">
+      <h3>Depois</h3>
+      <img src="/assets/depois.png" alt="Cabelo Liso (Depois)">
+    </div>
+  </div>
+</section>
+
+<section id="agendamento" data-anima>
+  <h2>Agende seu Horário</h2>
+  <input type="text" id="nome" placeholder="Seu nome">
+  <input type="date" id="data">
+  <input type="time" id="hora">
+  <button onclick="agendar()">Agendar</button>
+  <button class="whatsapp" onclick="irWhats()">Falar no WhatsApp</button>
+</section>
+
+<footer>
+  <p>Contato: +55 11 98259-5772 | Instagram: @espaco_girasol_</p>
+</footer>
+
+<script>
+  function agendar() {
+    const nome = document.getElementById('nome').value;
+    const data = document.getElementById('data').value;
+    const hora = document.getElementById('hora').value;
+
+    if(!nome || !data || !hora) {
+      alert('Preencha tudo');
+      return;
+    }
+
+    alert(`Agendamento enviado!\n${nome} - ${data} às ${hora}`);
+  }
+
+  function irWhats() {
+    const numero = "5511982595772"; // Número do WhatsApp
+    const msg = "Olá, quero agendar um horário";
+
+    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(msg)}`);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('[data-anima]').forEach(element => observer.observe(element));
+  });
+</script>
+
+</body>
+</html>
